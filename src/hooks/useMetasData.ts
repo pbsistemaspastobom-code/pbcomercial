@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { type Setor } from "@/data/planejamento2026";
 import { diasUteisAgregado } from "@/lib/diasUteis";
+import { useDiasUteisAjustes } from "@/hooks/useDiasUteisAjustes";
 
 export interface VendedorEfetivo { codigo: string; nome: string; setor: Setor; ativo: boolean; }
 export interface LinhaVendedor {
@@ -59,7 +60,8 @@ export function useMetasData(ano: number, meses: number[]) {
     staleTime: 60_000, gcTime: 5 * 60_000, refetchOnWindowFocus: false, retry: 1,
   });
 
-  const dias = useMemo(() => diasUteisAgregado(ano, meses), [ano, mesesKey]);
+  const versaoDias = useDiasUteisAjustes(ano);
+  const dias = useMemo(() => diasUteisAgregado(ano, meses), [ano, mesesKey, versaoDias]);
 
   const todos = useMemo<VendedorEfetivo[]>(() => montarVendedores(query.data?.config ?? []), [query.data]);
 
