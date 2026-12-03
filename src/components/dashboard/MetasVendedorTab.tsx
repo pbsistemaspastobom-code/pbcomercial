@@ -14,6 +14,7 @@ import { SETORES } from "@/data/planejamento2026";
 import { importarPlanilha, type ResultadoImport } from "@/lib/importVendas";
 import { ImportarDialog } from "@/components/dashboard/ImportarDialog";
 import { GerenciarEquipeModal } from "@/components/dashboard/GerenciarEquipeModal";
+import { DiasUteisEditor } from "@/components/dashboard/DiasUteisEditor";
 import { CurrencyInput } from "@/components/ui/currency-input";
 import type { LinhaVendedor, VendedorEfetivo } from "@/hooks/useMetasData";
 
@@ -308,6 +309,7 @@ export const MetasVendedorTab = React.memo(function MetasVendedorTab({ linhas, a
         <Farol icone={<Clock className="w-4 h-4" />} titulo="Dias Passados" valor={String(dias.passados)} loading={loading} />
         <Farol icone={<TrendingUp className="w-4 h-4" />} titulo="Dias Restantes" valor={String(dias.restantes)} amarelo loading={loading} />
       </div>
+      {podeEditar && <div className="-mt-3 mb-5"><DiasUteisEditor ano={ano} /></div>}
 
       {/* Gráficos */}
       <div className="grid lg:grid-cols-2 gap-4 mb-5">
