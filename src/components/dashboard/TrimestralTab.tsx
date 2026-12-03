@@ -2,6 +2,7 @@
 import React, { useMemo } from "react";
 import { LinhaLazy } from "@/components/dashboard/ChartsLazy";
 import { diasUteisTrimestre } from "@/lib/diasUteis";
+import { useDiasUteisAjustes } from "@/hooks/useDiasUteisAjustes";
 import { brl, pct, semaforo } from "@/lib/formato";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
@@ -11,7 +12,8 @@ const semCor = { verde: "bg-[#e2f3e0] text-[#1f7a1a]", amarelo: "bg-[#fbf1c4] te
 interface Props { ano: number; tris: { tri: number; nome: string; meta: number; venda: number; atingimento: number }[]; }
 
 export const TrimestralTab = React.memo(function TrimestralTab({ ano, tris }: Props) {
-  const linhas = useMemo(() => tris.map((t) => ({ ...t, realizado: t.venda, dias: diasUteisTrimestre(ano, t.tri).totais })), [tris, ano]);
+  const versaoDias = useDiasUteisAjustes(ano);
+  const linhas = useMemo(() => tris.map((t) => ({ ...t, realizado: t.venda, dias: diasUteisTrimestre(ano, t.tri).totais })), [tris, ano, versaoDias]);
   const serie = linhas.map((t) => ({ label: t.nome, Meta: t.meta, Realizado: t.realizado }));
 
   const exportar = () => {
