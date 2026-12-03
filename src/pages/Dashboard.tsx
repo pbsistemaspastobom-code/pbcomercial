@@ -8,6 +8,7 @@ import { Header } from "@/components/dashboard/Header";
 import { BarrasLazy, PizzaLazy } from "@/components/dashboard/ChartsLazy";
 import { MetasVendedorTab } from "@/components/dashboard/MetasVendedorTab";
 import { RankingTab } from "@/components/dashboard/RankingTab";
+import { DiasUteisEditor } from "@/components/dashboard/DiasUteisEditor";
 import { TrimestralTab } from "@/components/dashboard/TrimestralTab";
 import { TrimestralModulo } from "@/components/dashboard/TrimestralModulo";
 import { useTrimestralData } from "@/hooks/useTrimestralData";
@@ -136,6 +137,7 @@ export default function Dashboard() {
             <Farol icone={<Clock className="w-4 h-4" />} titulo="Dias Passados" valor={String(painel.dias.passados)} loading={isLoading} />
             <Farol icone={<TrendingUp className="w-4 h-4" />} titulo="Dias Restantes" valor={String(painel.dias.restantes)} amarelo loading={isLoading} />
           </div>
+          {perm.podeEditar && <div className="-mt-4 mb-6"><DiasUteisEditor ano={ano} /></div>}
 
           <div className="grid lg:grid-cols-2 gap-4">
             <div className={cardCls}><h3 className={h3}>Meta vs Faturamento (mês a mês)</h3><BarrasLazy data={barData} /></div>
