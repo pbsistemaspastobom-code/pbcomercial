@@ -25,15 +25,29 @@ export function contarDiasUteis(inicio: Date, fim: Date): number {
   while (d <= fim) { if (ehDiaUtil(d)) n++; d.setDate(d.getDate() + 1); }
   return n;
 }
-export function diasUteisMes(ano: number, mes: number): number {
+/** Ajustes manuais (tabela dias_uteis_ajuste). Chave "ano-mes". passados null = automático. */
+export interface AjusteDias { total: number; passados: number | null }
+let ajustes: Record<string, AjusteDias> = {};
+export function setAjustesDiasUteis(a: Record<string, AjusteDias>) { ajustes = a; }
+
+export function diasUteisMesAuto(ano: number, mes: number): number {
   return contarDiasUteis(new Date(ano, mes - 1, 1), new Date(ano, mes, 0));
 }
-export function diasUteisPassadosMes(ano: number, mes: number, hoje = new Date()): number {
+export function diasUteisPassadosMesAuto(ano: number, mes: number, hoje = new Date()): number {
   const inicio = new Date(ano, mes - 1, 1);
   const ultimo = new Date(ano, mes, 0);
   const limite = hoje < ultimo ? hoje : ultimo;
   if (limite < inicio) return 0;
   return contarDiasUteis(inicio, limite);
+}
+export function diasUteisMes(ano: number, mes: number): number {
+  return ajustes[`${ano}-${mes}`]?.total ?? diasUteisMesAuto(ano, mes);
+}
+export function diasUteisPassadosMes(ano: number, mes: number, hoje = new Date()): number {
+  const a = ajustes[`${ano}-${mes}`];
+  const total = diasUteisMes(ano, mes);
+  const p = a?.passados ?? diasUteisPassadosMesAuto(ano, mes, hoje);
+  return Math.min(p, total);
 }
 export function diasUteisAgregado(ano: number, meses: number[], hoje = new Date()) {
   let totais = 0, passados = 0;
