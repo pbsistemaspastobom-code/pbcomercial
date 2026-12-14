@@ -44,9 +44,8 @@ export function diasUteisMes(ano: number, mes: number): number {
   return ajustes[`${ano}-${mes}`]?.total ?? diasUteisMesAuto(ano, mes);
 }
 export function diasUteisPassadosMes(ano: number, mes: number, hoje = new Date()): number {
-  const a = ajustes[`${ano}-${mes}`];
   const total = diasUteisMes(ano, mes);
-  const p = a?.passados ?? diasUteisPassadosMesAuto(ano, mes, hoje);
+  const p = diasUteisPassadosMesAuto(ano, mes, hoje); // passados: sempre automático
   return Math.min(p, total);
 }
 export function diasUteisAgregado(ano: number, meses: number[], hoje = new Date()) {
