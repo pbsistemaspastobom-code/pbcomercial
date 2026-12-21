@@ -74,9 +74,9 @@ export function Login() {
     <div className="min-h-screen flex items-center justify-center bg-[#EEF2E9] p-4">
       <div className="w-full max-w-sm bg-white rounded-[28px] shadow-xl overflow-hidden">
         <div className="bg-[#0F2E1E] px-8 pt-10 pb-8 text-center">
-          <div className="bg-white rounded-2xl px-4 py-4 inline-flex shadow-sm"><img src="/logo.png" alt="Pasto Bom" className="h-11 object-contain" /></div>
-          <div className="text-white font-headline font-extrabold text-xl mt-5">Portal Comercial</div>
-          <div className="text-white/60 text-sm mt-0.5">Pasto Bom · Rede do Campo</div>
+          <div className="bg-white rounded-2xl px-4 py-4 inline-flex shadow-sm"><img src="/logo.png" alt="Tricampo" className="h-9 object-contain" /></div>
+          <div className="text-white font-headline font-extrabold text-xl mt-5">TRI Comercial</div>
+          <div className="text-white/60 text-sm mt-0.5">Portal Comercial · Tricampo</div>
         </div>
         <div className="p-8 space-y-5">
           <div>

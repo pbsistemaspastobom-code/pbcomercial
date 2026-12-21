@@ -38,7 +38,8 @@ export function AppShell({ active, onNavigate, title, subtitle, actions, childre
     <aside className="w-[260px] shrink-0 bg-white border-r border-[#E9ECEF] flex flex-col h-full">
       {/* Logo */}
       <div className="px-6 pt-6 pb-5">
-        <img src="/logo.png" alt="Rede do Campo — Pasto Bom" className="h-9 object-contain" />
+        <img src="/logo.png" alt="Tricampo" className="h-8 object-contain" />
+        <div className="text-[11px] font-bold text-ink-mute uppercase tracking-wider mt-2">TRI Comercial</div>
       </div>
 
       {/* Card usuário */}
@@ -89,8 +90,8 @@ export function AppShell({ active, onNavigate, title, subtitle, actions, childre
       <div className="flex-1 flex flex-col h-full overflow-hidden">
         {/* Topo */}
         <header className="relative z-30 shrink-0 bg-white border-b border-[#E9ECEF] px-4 lg:px-10 py-3 lg:py-5 flex items-center gap-3">
-          <div className="lg:hidden w-9 h-9 rounded-lg bg-primary-dark flex items-center justify-center shrink-0">
-            <img src="/logo.png" alt="" className="h-5 object-contain" />
+          <div className="lg:hidden w-9 h-9 rounded-lg bg-white border border-[#E9ECEF] flex items-center justify-center shrink-0">
+            <img src="/simbolo.png" alt="" className="h-6 w-6 object-contain" />
           </div>
           <div className="flex-1 min-w-0">
             <h1 className="font-headline text-lg lg:text-[26px] font-extrabold text-ink tracking-tight truncate">{title}</h1>

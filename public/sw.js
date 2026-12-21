@@ -1,5 +1,5 @@
 // public/sw.js — cache básico do app shell (permite instalar e abrir mesmo com internet instável)
-const CACHE = "pbcomercial-v2";
+const CACHE = "pbcomercial-v3";
 const APP_SHELL = ["/", "/index.html", "/manifest.json", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
