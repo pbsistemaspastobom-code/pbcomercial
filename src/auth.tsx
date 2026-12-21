@@ -132,40 +132,48 @@ export function Login() {
     if (!ok) { setErro("Usuário ou senha inválidos."); setCarregando(false); }
   };
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-[#EEF2E9] px-4 py-10">
-      <div className="w-full max-w-[448px] flex flex-col items-center">
-        {/* Marca: até 440 px; no celular 86% da largura da tela */}
-        <img src="/logo.png" alt="Tricampo" className="w-[86vw] max-w-[440px] sm:w-[440px] h-auto object-contain" />
-        <p className="text-ink-soft text-base mt-5">Portal Comercial</p>
+  const inputCls =
+    "w-full rounded-lg border border-[#CDD6C8] bg-[#F7F9F5] px-3.5 py-3 text-base text-[#191C1D] outline-none transition placeholder:text-[#6B7568] focus:border-[#3A7D2E] focus:bg-white focus:ring-2 focus:ring-[#3A7D2E]/25";
 
-        {/* Cartão: 24 px de espaço interno no celular, 32 px no computador */}
-        <div className="w-full bg-white rounded-2xl border border-[#E1E6DC] shadow-[0_8px_30px_rgba(28,68,22,0.06)] p-6 sm:p-8 mt-8">
-          <div className="space-y-5">
-            <div>
-              <label className="text-sm font-bold text-ink-soft uppercase tracking-wider">Usuário</label>
-              <input value={u} onChange={(e) => setU(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()} placeholder="seu usuário"
-                className="mt-2 w-full h-[50px] rounded-lg bg-[#F6F8F3] border border-[#DCE2D6] px-4 text-base text-ink placeholder:text-[#9AA396] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" autoFocus />
-            </div>
-            <div>
-              <label className="text-sm font-bold text-ink-soft uppercase tracking-wider">Senha</label>
-              <input type="password" value={s} onChange={(e) => setS(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()} placeholder="••••••••"
-                className="mt-2 w-full h-[50px] rounded-lg bg-[#F6F8F3] border border-[#DCE2D6] px-4 text-base text-ink placeholder:text-[#9AA396] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" />
-            </div>
-            {erro && <div className="text-sm text-[#9A3B32] bg-[#F7E3E1] rounded-lg px-4 py-2.5">{erro}</div>}
-            <button onClick={entrar} disabled={carregando}
-              className="w-full h-12 mt-1 rounded-lg bg-[#1E4620] hover:bg-[#163617] text-white font-bold text-base disabled:opacity-60 transition-colors">
-              {carregando ? "Entrando..." : "Entrar"}
-            </button>
-            <div className="text-center">
-              <button onClick={() => setTrocar(true)} className="text-sm font-medium text-[#1E4620] hover:underline">Trocar minha senha</button>
-            </div>
-          </div>
+  return (
+    // Mesmo padrão da tela de login do sistema de Logística (Tricampo): fonte Manrope e cores da marca
+    <div className="relative flex min-h-screen items-center justify-center bg-[#EEF2EB] px-4 py-10 text-[#191C1D]" style={{ fontFamily: "'Manrope', system-ui, -apple-system, sans-serif" }}>
+      <div className="w-full max-w-md">
+        <div className="mb-7 flex flex-col items-center text-center">
+          <img src="/logo.png" alt="Tricampo" className="h-auto w-[min(86vw,440px)] object-contain drop-shadow-sm" />
+          <p className="mt-4 text-base text-[#4A554A]">Portal Comercial</p>
         </div>
 
-        {/* Rodapé */}
-        <p className="text-sm text-ink-mute mt-6 text-center">Esqueceu a senha? Fale com o administrador.</p>
-        <p className="text-sm text-ink-mute mt-1 text-center">Acesso restrito à equipe Tricampo · Botelhos/MG</p>
+        <form onSubmit={(e) => { e.preventDefault(); entrar(); }}
+          className="rounded-2xl border border-[#CDD6C8] bg-white/90 p-6 shadow-[0_18px_50px_-16px_rgba(28,68,22,0.32)] backdrop-blur sm:p-8">
+          <label className="mb-4 block">
+            <span className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-[#4A554A]">Usuário</span>
+            <input value={u} onChange={(e) => setU(e.target.value)} autoComplete="username" placeholder="seu usuário" autoFocus className={inputCls} />
+          </label>
+
+          <label className="mb-5 block">
+            <span className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-[#4A554A]">Senha</span>
+            <input type="password" value={s} onChange={(e) => setS(e.target.value)} autoComplete="current-password" placeholder="••••••••" className={inputCls} />
+          </label>
+
+          {erro && (
+            <div role="alert" className="mb-4 rounded-lg border border-[#BA1A1A]/30 bg-[#F7E3E1] px-3 py-2 text-sm text-[#9A3B32]">{erro}</div>
+          )}
+
+          <button type="submit" disabled={carregando}
+            className="w-full rounded-lg bg-[#1C4416] px-4 py-3 text-base font-bold text-[#F7F9F5] shadow-sm transition hover:bg-[#0F2E1E] disabled:cursor-not-allowed disabled:opacity-60">
+            {carregando ? "Entrando…" : "Entrar"}
+          </button>
+
+          <div className="mt-4 text-center">
+            <button type="button" onClick={() => setTrocar(true)} className="text-sm font-semibold text-[#1C4416] underline-offset-2 hover:underline">
+              Trocar minha senha
+            </button>
+          </div>
+        </form>
+
+        <p className="mt-5 text-center text-sm text-[#4A554A]">Esqueceu a senha? Fale com o administrador.</p>
+        <p className="mt-1 text-center text-sm text-[#4A554A]">Acesso restrito à equipe Tricampo · Botelhos/MG</p>
       </div>
       <InstallPrompt />
       <TrocarSenhaDialog open={trocar} onClose={() => setTrocar(false)} />
