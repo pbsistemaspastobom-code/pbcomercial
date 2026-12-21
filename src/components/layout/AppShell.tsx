@@ -1,8 +1,8 @@
 // src/components/layout/AppShell.tsx
 import React from "react";
-import { LayoutDashboard, Target, Trophy, BarChart3, Users, UserCog, LogOut, Menu } from "lucide-react";
+import { LayoutDashboard, Target, Trophy, BarChart3, Users, UserCog, LogOut, Menu, KeyRound } from "lucide-react";
 import type { Papel } from "@/auth";
-import { rotuloPapel } from "@/auth";
+import { rotuloPapel, TrocarSenhaDialog } from "@/auth";
 
 export type NavKey = "dashboard" | "metas" | "ranking" | "trimestral" | "relatorios" | "equipe" | "usuarios";
 
@@ -30,6 +30,7 @@ interface Props {
 
 export function AppShell({ active, onNavigate, title, subtitle, actions, children, papel, usuarioNome, onLogout, hideActionsOnMobile }: Props) {
   const [aberto, setAberto] = React.useState(false);
+  const [trocarSenha, setTrocarSenha] = React.useState(false);
   const itens = NAV.filter((n) => n.papeis.includes(papel));
   const tabsMobile = itens.slice(0, 4);
   const extrasMobile = itens.slice(4);
@@ -73,6 +74,9 @@ export function AppShell({ active, onNavigate, title, subtitle, actions, childre
 
       {/* Rodapé */}
       <div className="px-4 pb-5 pt-2 border-t border-[#E9ECEF]">
+        <button onClick={() => setTrocarSenha(true)} className="w-full rounded-full hover:bg-[#F1F5EF] px-4 py-2.5 text-ink-soft hover:text-ink text-sm font-semibold flex items-center gap-3 transition-colors">
+          <KeyRound className="w-[18px] h-[18px] text-ink-mute" /> Trocar senha
+        </button>
         <button onClick={onLogout} className="w-full rounded-full hover:bg-[#F1F5EF] px-4 py-2.5 text-ink-soft hover:text-ink text-sm font-semibold flex items-center gap-3 transition-colors">
           <LogOut className="w-[18px] h-[18px] text-ink-mute" /> Sair
         </button>
@@ -101,7 +105,7 @@ export function AppShell({ active, onNavigate, title, subtitle, actions, childre
               <Menu className="w-[18px] h-[18px] text-ink-soft" />
             </button>
           )}
-          <button onClick={onLogout} className="lg:hidden w-9 h-9 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0 uppercase" title="Sair">{usuarioNome.slice(0, 2)}</button>
+          <button onClick={() => setAberto(true)} className="lg:hidden w-9 h-9 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shrink-0 uppercase" title="Minha conta">{usuarioNome.slice(0, 2)}</button>
           {actions && <div className="hidden lg:flex items-center gap-2 flex-wrap justify-end">{actions}</div>}
         </header>
         {actions && !hideActionsOnMobile && <div className="lg:hidden px-4 pt-3 flex items-center gap-2 flex-wrap">{actions}</div>}
@@ -135,10 +139,12 @@ export function AppShell({ active, onNavigate, title, subtitle, actions, childre
                 {item.icon} {item.label}
               </button>
             ))}
+            <button onClick={() => { setAberto(false); setTrocarSenha(true); }} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-ink-soft"><KeyRound className="w-[18px] h-[18px]" /> Trocar senha</button>
             <button onClick={onLogout} className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-ink-soft"><LogOut className="w-[18px] h-[18px]" /> Sair</button>
           </div>
         </div>
       )}
+      <TrocarSenhaDialog open={trocarSenha} onClose={() => setTrocarSenha(false)} usuarioFixo={usuarioNome} />
     </div>
   );
 }

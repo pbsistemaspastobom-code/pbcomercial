@@ -53,6 +53,67 @@ export function usePermissoes() {
   };
 }
 
+// Troca de senha feita pelo próprio usuário: confere a senha atual e grava a nova
+export function TrocarSenhaDialog({ open, onClose, usuarioFixo }: { open: boolean; onClose: () => void; usuarioFixo?: string }) {
+  const [u, setU] = useState(usuarioFixo ?? "");
+  const [atual, setAtual] = useState("");
+  const [nova, setNova] = useState("");
+  const [conf, setConf] = useState("");
+  const [erro, setErro] = useState("");
+  const [ok, setOk] = useState(false);
+  const [salvando, setSalvando] = useState(false);
+
+  useEffect(() => {
+    if (open) { setU(usuarioFixo ?? ""); setAtual(""); setNova(""); setConf(""); setErro(""); setOk(false); }
+  }, [open, usuarioFixo]);
+  if (!open) return null;
+
+  const salvar = async () => {
+    setErro("");
+    if (!u.trim() || !atual || !nova) { setErro("Preencha todos os campos."); return; }
+    if (nova.length < 6) { setErro("A nova senha precisa ter pelo menos 6 caracteres."); return; }
+    if (nova !== conf) { setErro("A confirmação não confere com a nova senha."); return; }
+    if (nova === atual) { setErro("A nova senha deve ser diferente da atual."); return; }
+    setSalvando(true);
+    try {
+      const { data, error } = await supabase.rpc("fazer_login", { p_usuario: u.trim(), p_senha: atual });
+      if (error || !data || !data.length) { setErro("Usuário ou senha atual incorretos."); return; }
+      const { error: e2 } = await supabase.rpc("redefinir_senha", { p_usuario: u.trim(), p_senha: nova });
+      if (e2) { setErro("Não foi possível trocar a senha. Fale com o administrador."); return; }
+      setOk(true);
+    } finally { setSalvando(false); }
+  };
+
+  const campo = "mt-1.5 w-full h-11 rounded-xl bg-[#EEF2FB] px-4 text-ink focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-70";
+  const rotulo = "text-[11px] font-bold text-ink-mute uppercase tracking-wide";
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+      <div className="fixed inset-0 bg-black/45" onClick={onClose} />
+      <div className="relative z-10 w-full max-w-sm bg-white rounded-2xl shadow-xl p-6">
+        <h2 className="font-headline text-lg font-extrabold text-ink">Trocar minha senha</h2>
+        {ok ? (
+          <>
+            <p className="text-sm text-[#1C4416] bg-[#D6EDD3] rounded-xl px-4 py-3 mt-4">Senha alterada com sucesso. Use a nova senha no próximo acesso.</p>
+            <button onClick={onClose} className="w-full h-11 mt-5 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold">Fechar</button>
+          </>
+        ) : (
+          <div className="space-y-4 mt-4">
+            <div><label className={rotulo}>Usuário</label><input value={u} onChange={(e) => setU(e.target.value)} disabled={!!usuarioFixo} className={campo} autoFocus={!usuarioFixo} /></div>
+            <div><label className={rotulo}>Senha atual</label><input type="password" value={atual} onChange={(e) => setAtual(e.target.value)} className={campo} autoFocus={!!usuarioFixo} /></div>
+            <div><label className={rotulo}>Nova senha</label><input type="password" value={nova} onChange={(e) => setNova(e.target.value)} className={campo} /></div>
+            <div><label className={rotulo}>Confirmar nova senha</label><input type="password" value={conf} onChange={(e) => setConf(e.target.value)} onKeyDown={(e) => e.key === "Enter" && salvar()} className={campo} /></div>
+            {erro && <div className="text-sm text-[#9A3B32] bg-[#F7E3E1] rounded-xl px-4 py-2.5">{erro}</div>}
+            <div className="flex gap-2 pt-1">
+              <button onClick={onClose} disabled={salvando} className="flex-1 h-11 rounded-xl border border-border text-ink-soft font-semibold">Cancelar</button>
+              <button onClick={salvar} disabled={salvando} className="flex-1 h-11 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold disabled:opacity-60">{salvando ? "Salvando..." : "Salvar"}</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const PAPEL_LABEL: Record<Papel, string> = { admin: "Administrador", gerencia: "Gerência", supervisao: "Supervisão", vendedor: "Vendedor" };
 export const rotuloPapel = (p?: string) => (p ? PAPEL_LABEL[p as Papel] ?? p : "");
 
@@ -62,6 +123,7 @@ export function Login() {
   const [s, setS] = useState("");
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
+  const [trocar, setTrocar] = useState(false);
 
   const entrar = async () => {
     if (!u.trim() || !s) { setErro("Preencha usuário e senha."); return; }
@@ -93,9 +155,14 @@ export function Login() {
             className="w-full h-12 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-[15px] disabled:opacity-60 transition-colors">
             {carregando ? "Entrando..." : "Entrar"}
           </button>
+          <div className="text-center text-xs text-ink-mute space-y-1.5">
+            <button onClick={() => setTrocar(true)} className="font-semibold text-primary hover:underline">Trocar minha senha</button>
+            <p>Esqueceu a senha? Fale com o administrador.</p>
+          </div>
         </div>
       </div>
       <InstallPrompt />
+      <TrocarSenhaDialog open={trocar} onClose={() => setTrocar(false)} />
     </div>
   );
 }
