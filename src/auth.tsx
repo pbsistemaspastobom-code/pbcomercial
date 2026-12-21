@@ -133,38 +133,40 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#EEF2E9] px-4 py-10">
-      {/* Marca */}
-      <img src="/logo.png" alt="Tricampo" className="h-14 sm:h-[68px] object-contain" />
-      <p className="text-ink-soft text-[15px] mt-5">Portal Comercial</p>
+    <div className="min-h-screen flex items-center justify-center bg-[#EEF2E9] px-4 py-10">
+      <div className="w-full max-w-[448px] flex flex-col items-center">
+        {/* Marca: até 440 px; no celular 86% da largura da tela */}
+        <img src="/logo.png" alt="Tricampo" className="w-[86vw] max-w-[440px] sm:w-[440px] h-auto object-contain" />
+        <p className="text-ink-soft text-base mt-5">Portal Comercial</p>
 
-      {/* Cartão */}
-      <div className="w-full max-w-[360px] bg-white rounded-2xl border border-[#E1E6DC] shadow-[0_8px_30px_rgba(28,68,22,0.06)] px-6 py-7 mt-8">
-        <div className="space-y-4">
-          <div>
-            <label className="text-[11px] font-bold text-ink-soft uppercase tracking-wider">Usuário</label>
-            <input value={u} onChange={(e) => setU(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()} placeholder="seu usuário"
-              className="mt-1.5 w-full h-11 rounded-lg bg-[#F6F8F3] border border-[#DCE2D6] px-3.5 text-ink placeholder:text-[#9AA396] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" autoFocus />
-          </div>
-          <div>
-            <label className="text-[11px] font-bold text-ink-soft uppercase tracking-wider">Senha</label>
-            <input type="password" value={s} onChange={(e) => setS(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()} placeholder="••••••••"
-              className="mt-1.5 w-full h-11 rounded-lg bg-[#F6F8F3] border border-[#DCE2D6] px-3.5 text-ink placeholder:text-[#9AA396] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" />
-          </div>
-          {erro && <div className="text-sm text-[#9A3B32] bg-[#F7E3E1] rounded-lg px-3.5 py-2.5">{erro}</div>}
-          <button onClick={entrar} disabled={carregando}
-            className="w-full h-11 mt-2 rounded-lg bg-[#1E4620] hover:bg-[#163617] text-white font-bold text-[15px] disabled:opacity-60 transition-colors">
-            {carregando ? "Entrando..." : "Entrar"}
-          </button>
-          <div className="text-center pt-1">
-            <button onClick={() => setTrocar(true)} className="text-sm font-medium text-[#1E4620] hover:underline">Trocar minha senha</button>
+        {/* Cartão: 24 px de espaço interno no celular, 32 px no computador */}
+        <div className="w-full bg-white rounded-2xl border border-[#E1E6DC] shadow-[0_8px_30px_rgba(28,68,22,0.06)] p-6 sm:p-8 mt-8">
+          <div className="space-y-5">
+            <div>
+              <label className="text-sm font-bold text-ink-soft uppercase tracking-wider">Usuário</label>
+              <input value={u} onChange={(e) => setU(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()} placeholder="seu usuário"
+                className="mt-2 w-full h-[50px] rounded-lg bg-[#F6F8F3] border border-[#DCE2D6] px-4 text-base text-ink placeholder:text-[#9AA396] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" autoFocus />
+            </div>
+            <div>
+              <label className="text-sm font-bold text-ink-soft uppercase tracking-wider">Senha</label>
+              <input type="password" value={s} onChange={(e) => setS(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()} placeholder="••••••••"
+                className="mt-2 w-full h-[50px] rounded-lg bg-[#F6F8F3] border border-[#DCE2D6] px-4 text-base text-ink placeholder:text-[#9AA396] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" />
+            </div>
+            {erro && <div className="text-sm text-[#9A3B32] bg-[#F7E3E1] rounded-lg px-4 py-2.5">{erro}</div>}
+            <button onClick={entrar} disabled={carregando}
+              className="w-full h-12 mt-1 rounded-lg bg-[#1E4620] hover:bg-[#163617] text-white font-bold text-base disabled:opacity-60 transition-colors">
+              {carregando ? "Entrando..." : "Entrar"}
+            </button>
+            <div className="text-center">
+              <button onClick={() => setTrocar(true)} className="text-sm font-medium text-[#1E4620] hover:underline">Trocar minha senha</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Rodapé */}
-      <p className="text-xs text-ink-mute mt-6 text-center">Esqueceu a senha? Fale com o administrador.</p>
-      <p className="text-xs text-ink-mute mt-1 text-center">Acesso restrito à equipe Tricampo · Botelhos/MG</p>
+        {/* Rodapé */}
+        <p className="text-sm text-ink-mute mt-6 text-center">Esqueceu a senha? Fale com o administrador.</p>
+        <p className="text-sm text-ink-mute mt-1 text-center">Acesso restrito à equipe Tricampo · Botelhos/MG</p>
+      </div>
       <InstallPrompt />
       <TrocarSenhaDialog open={trocar} onClose={() => setTrocar(false)} />
     </div>
