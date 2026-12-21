@@ -133,34 +133,38 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#EEF2E9] p-4">
-      <div className="w-full max-w-sm bg-white rounded-[28px] shadow-xl overflow-hidden">
-        <div className="bg-[#0F2E1E] px-8 pt-10 pb-8 text-center">
-          <div className="bg-white rounded-2xl px-4 py-4 inline-flex shadow-sm"><img src="/logo.png" alt="Tricampo" className="h-9 object-contain" /></div>
-          <div className="text-white font-headline font-extrabold text-xl mt-5">Portal Comercial</div>
-        </div>
-        <div className="p-8 space-y-5">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#EEF2E9] px-4 py-10">
+      {/* Marca */}
+      <img src="/logo.png" alt="Tricampo" className="h-14 sm:h-[68px] object-contain" />
+      <p className="text-ink-soft text-[15px] mt-5">Portal Comercial</p>
+
+      {/* Cartão */}
+      <div className="w-full max-w-[360px] bg-white rounded-2xl border border-[#E1E6DC] shadow-[0_8px_30px_rgba(28,68,22,0.06)] px-6 py-7 mt-8">
+        <div className="space-y-4">
           <div>
-            <label className="text-[11px] font-bold text-ink-mute uppercase tracking-wide">Usuário</label>
-            <input value={u} onChange={(e) => setU(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()}
-              className="mt-1.5 w-full h-12 rounded-xl bg-[#EEF2FB] px-4 text-ink focus:outline-none focus:ring-2 focus:ring-primary/30" autoFocus />
+            <label className="text-[11px] font-bold text-ink-soft uppercase tracking-wider">Usuário</label>
+            <input value={u} onChange={(e) => setU(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()} placeholder="seu usuário"
+              className="mt-1.5 w-full h-11 rounded-lg bg-[#F6F8F3] border border-[#DCE2D6] px-3.5 text-ink placeholder:text-[#9AA396] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" autoFocus />
           </div>
           <div>
-            <label className="text-[11px] font-bold text-ink-mute uppercase tracking-wide">Senha</label>
-            <input type="password" value={s} onChange={(e) => setS(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()}
-              className="mt-1.5 w-full h-12 rounded-xl bg-[#EEF2FB] px-4 text-ink focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            <label className="text-[11px] font-bold text-ink-soft uppercase tracking-wider">Senha</label>
+            <input type="password" value={s} onChange={(e) => setS(e.target.value)} onKeyDown={(e) => e.key === "Enter" && entrar()} placeholder="••••••••"
+              className="mt-1.5 w-full h-11 rounded-lg bg-[#F6F8F3] border border-[#DCE2D6] px-3.5 text-ink placeholder:text-[#9AA396] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" />
           </div>
-          {erro && <div className="text-sm text-[#9A3B32] bg-[#F7E3E1] rounded-xl px-4 py-2.5">{erro}</div>}
+          {erro && <div className="text-sm text-[#9A3B32] bg-[#F7E3E1] rounded-lg px-3.5 py-2.5">{erro}</div>}
           <button onClick={entrar} disabled={carregando}
-            className="w-full h-12 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-[15px] disabled:opacity-60 transition-colors">
+            className="w-full h-11 mt-2 rounded-lg bg-[#1E4620] hover:bg-[#163617] text-white font-bold text-[15px] disabled:opacity-60 transition-colors">
             {carregando ? "Entrando..." : "Entrar"}
           </button>
-          <div className="text-center text-xs text-ink-mute space-y-1.5">
-            <button onClick={() => setTrocar(true)} className="font-semibold text-primary hover:underline">Trocar minha senha</button>
-            <p>Esqueceu a senha? Fale com o administrador.</p>
+          <div className="text-center pt-1">
+            <button onClick={() => setTrocar(true)} className="text-sm font-medium text-[#1E4620] hover:underline">Trocar minha senha</button>
           </div>
         </div>
       </div>
+
+      {/* Rodapé */}
+      <p className="text-xs text-ink-mute mt-6 text-center">Esqueceu a senha? Fale com o administrador.</p>
+      <p className="text-xs text-ink-mute mt-1 text-center">Acesso restrito à equipe Tricampo · Botelhos/MG</p>
       <InstallPrompt />
       <TrocarSenhaDialog open={trocar} onClose={() => setTrocar(false)} />
     </div>
