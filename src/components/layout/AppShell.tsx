@@ -39,7 +39,6 @@ export function AppShell({ active, onNavigate, title, subtitle, actions, childre
       {/* Logo */}
       <div className="px-6 pt-6 pb-5">
         <img src="/logo.png" alt="Tricampo" className="h-8 object-contain" />
-        <div className="text-[11px] font-bold text-ink-mute uppercase tracking-wider mt-2">TRI Comercial</div>
       </div>
 
       {/* Card usuário */}

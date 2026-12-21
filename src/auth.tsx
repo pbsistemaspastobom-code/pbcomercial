@@ -75,8 +75,7 @@ export function Login() {
       <div className="w-full max-w-sm bg-white rounded-[28px] shadow-xl overflow-hidden">
         <div className="bg-[#0F2E1E] px-8 pt-10 pb-8 text-center">
           <div className="bg-white rounded-2xl px-4 py-4 inline-flex shadow-sm"><img src="/logo.png" alt="Tricampo" className="h-9 object-contain" /></div>
-          <div className="text-white font-headline font-extrabold text-xl mt-5">TRI Comercial</div>
-          <div className="text-white/60 text-sm mt-0.5">Portal Comercial · Tricampo</div>
+          <div className="text-white font-headline font-extrabold text-xl mt-5">Portal Comercial</div>
         </div>
         <div className="p-8 space-y-5">
           <div>
